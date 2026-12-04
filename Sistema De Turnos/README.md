@@ -233,16 +233,51 @@ Seguimiento de la cola con tres turnos:
 
 > **Resultado de QA:** aprobado con observaciones menores. El proyecto compila y los flujos principales funcionan.
 
-## 🔧 Limitaciones y mejoras
+##   FQs
 
-**Limitaciones**
-- Los datos se guardan solo en memoria: al cerrar el programa se pierden.
-- No hay prioridades: todos los turnos se atienden por orden de llegada.
+## 1. ¿Diferencia entre clase y objeto?
+La clase es el molde y el objeto es una copia concreta hecha con ese molde. Persona es la clase: define que toda persona tiene nombre, DNI y teléfono. new Persona("Fran Foglia", "30123456", "2257123456") es un objeto. En el programa hay muchos objetos de Persona y de Turno.
 
-**Posibles mejoras**
-- [ ] Guardar los datos en un archivo para conservarlos entre ejecuciones.
-- [ ] Agregar fecha y hora a los turnos.
-- [ ] Incorporar prioridades (por ejemplo, adultos mayores) con una cola de prioridad.
+## 2. ¿Qué datos guarda cada clase y qué responsabilidad tiene?
+
+Persona: nombre, DNI y teléfono. Representa a la persona y valida sus datos.
+Turno: número, persona y motivo. Representa un turno y valida el motivo.
+Database: la lista de personas, la cola de turnos y el próximo número. Solo guarda y entrega datos.
+Functions: guarda la Database. Aplica las reglas (DNI único, atender al siguiente, cancelar).
+Pantallas: guarda Functions y el Scanner. Habla con el usuario: pide datos y muestra resultados.
+Main: no guarda datos. Crea los objetos y repite el menú.
+
+## 3. ¿Para qué sirve el constructor?
+Para crear el objeto ya con sus datos y validarlos en ese momento. En Persona, si el DNI no tiene 7 u 8 números, el constructor lanza un error y la persona no se crea. Así no puede existir una persona con datos inválidos.
+
+## 4. ¿Qué estructuras de control usaron y por qué?
+
+do-while: repite el menú hasta que se elige 0. Se usa do-while porque el menú tiene que mostrarse al menos una vez.
+switch: elige qué pantalla ejecutar según la opción.
+if: valida los datos y los casos especiales (estructura vacía, DNI repetido).
+for y for-each: recorren la lista y la cola, por ejemplo en buscarPersona y en esSoloDigitos.
+try-catch: captura los errores de validación y muestra el mensaje sin cerrar el programa.
+
+## 5. ¿Por qué una cola? ¿Qué se ejecuta primero?
+Porque los turnos se atienden por orden de llegada: el primero que llega es el primero que sale (FIFO). Una pila atendería primero al último en llegar, lo cual sería injusto.
+
+Entra por el final con offer (al asignar turno).
+Sale por el frente con poll (al atender).
+peek muestra quién sigue sin sacarlo.
+
+Sale primero el turno de menor número. Para las personas usamos una lista porque solo hay que agregar, recorrer y buscar por DNI, y no importa el orden de salida.
+
+## 6. ¿Qué pasa si no hay elementos o el dato es inválido?
+
+Cola vacía: poll devuelve null, el programa lo detecta y muestra "No hay turnos pendientes".
+Lista vacía: muestra un aviso en lugar de una tabla vacía.
+Dato inválido: el constructor o el setter lanza una excepción, Pantallas la captura y muestra [ERROR] con el motivo. No se guarda nada y el programa sigue.
+Letras en el menú: leerEntero devuelve -1, el switch cae en default y avisa "Opción inválida".
+
+## 7. ¿Qué pruebas hicieron?
+
+Una prueba de escritorio de la cola paso a paso: se asignan 3 turnos y se atiende, mostrando cómo cambia la cola en cada paso.
+17 pruebas funcionales ejecutando el programa: datos válidos, DNI con letras o largo incorrecto, DNI repetido, teléfono inválido, motivo vacío, atender con la cola vacía, el orden FIFO, cancelar un turno que existe y uno que no, y opciones inválidas del menú. Todas dieron el resultado esperado.
 
 ## Autor
 
