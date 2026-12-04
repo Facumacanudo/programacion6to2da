@@ -56,11 +56,6 @@ public class Functions {
             );
         }
 
-        if (tienePendiente(dni)) {
-            throw new IllegalStateException(
-                    "Esa persona ya tiene un turno pendiente."
-            );
-        }
 
         Turno nuevo = new Turno(db.getProximoNumero(), persona, motivo);
         db.encolar(nuevo);
