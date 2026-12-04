@@ -29,6 +29,7 @@ public class Pantallas {
         System.out.println(linea("4. Atender siguiente"));
         System.out.println(linea("5. Ver turnos pendientes"));
         System.out.println(linea("6. Cancelar turno"));
+        System.out.println(linea("7. Eliminar Persona"));
         System.out.println(linea("0. Salir"));
         System.out.println("  +----------------------------------------+");
         System.out.println(linea("Turnos en espera: " + functions.cantidadPendientes()));
@@ -172,6 +173,24 @@ public class Pantallas {
         } else {
             System.out.println("  [AVISO] Operacion cancelada.");
         }
+    }
+    public void eliminarPersona() {
+    System.out.println("  >> ELIMINAR PERSONA");
+    String dni = leerTexto("  DNI de la persona: ");
+
+    try {
+        Persona p = functions.buscarPersona(dni);
+        System.out.println("  Se va a eliminar: " + p);
+        String respuesta = leerTexto("  Confirmar? (s/n): ");
+        if (respuesta.equalsIgnoreCase("s")) {
+            functions.eliminarPersona(dni);
+            System.out.println("  [OK] Persona eliminada.");
+        } else {
+            System.out.println("  [AVISO] Operacion cancelada.");
+        }
+    } catch (IllegalArgumentException | IllegalStateException e) {
+        System.out.println("  [ERROR] " + e.getMessage());
+    }
     }
 
     // ================= LECTURA POR TECLADO =================
