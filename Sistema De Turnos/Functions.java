@@ -36,6 +36,14 @@ public class Functions {
 
         return persona;
     }
+    
+    public void eliminarPersona(String dni) {
+    Persona persona = buscarPersona(dni); // lanza error si no existe
+    if (tienePendiente(dni)) {
+        throw new IllegalStateException("No se puede eliminar: la persona tiene un turno pendiente.");
+    }
+    db.eliminarPersona(persona);
+    }
 
     // ---------- Turnos ----------
 
