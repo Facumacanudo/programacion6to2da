@@ -39,6 +39,10 @@ public class Database {
         return null;
     }
 
+    public void eliminarPersona(Persona persona) {
+    personas.remove(persona);
+    }
+
     // Devuelve una COPIA: asi nadie de afuera puede modificar la lista original
     public ArrayList<Persona> getPersonas() {
         return new ArrayList<>(personas);
