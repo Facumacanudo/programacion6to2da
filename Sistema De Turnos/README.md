@@ -26,6 +26,7 @@ Profesora: Dolores Bengochea 6to2da G1
 - [Validaciones](#-validaciones)
 - [Pruebas](#-pruebas)
 - [Limitaciones y mejoras](#-limitaciones-y-mejoras)
+- [Pregunstas Frecuentes](#-FAQs)
 - [Autor](#-autor)
 
 ---
