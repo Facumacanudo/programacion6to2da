@@ -23,6 +23,7 @@ public class Main {
                 case 4: pantallas.atenderSiguiente(); break;
                 case 5: pantallas.verPendientes(); break;
                 case 6: pantallas.cancelarTurno(); break;
+                case 7: pantallas.eliminarPersona(); break;
                 case 0: pantallas.despedida(); break;
                 default: pantallas.opcionInvalida();
             }
