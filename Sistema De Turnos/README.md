@@ -30,7 +30,7 @@ Profesora: Dolores Bengochea 6to2da G1
 
 ---
 
-## 📌 Sobre el proyecto
+## Sobre el proyecto
 
 Permite registrar personas, asignarles turnos, **atender siempre al siguiente por orden de llegada**, ver los turnos pendientes y cancelarlos.
 
@@ -61,7 +61,7 @@ java Main
 
 También se puede abrir la carpeta en un IDE (IntelliJ, Eclipse, NetBeans o VS Code) y ejecutar la clase `Main`.
 
-## 🖥️ Ejemplo de uso
+## Ejemplo de uso
 
 ```text
   +========================================+
@@ -87,7 +87,7 @@ También se puede abrir la carpeta en un IDE (IntelliJ, Eclipse, NetBeans o VS C
   Quedan 1 en espera. Sigue: Benja Wendt (turno 2)
 ```
 
-## 🗂️ Estructura del proyecto
+## Estructura del proyecto
 
 ```text
 SistemaTurnos/
@@ -162,7 +162,7 @@ classDiagram
     Turno --> Persona : pertenece a
 ```
 
-## 📚 Estructuras de datos
+## Estructuras de datos
 
 | Estructura | Dónde | Por qué |
 |---|---|---|
@@ -233,7 +233,7 @@ Seguimiento de la cola con tres turnos:
 
 > **Resultado de QA:** aprobado con observaciones menores. El proyecto compila y los flujos principales funcionan.
 
-##   FQs
+##   FAQs
 
 ## 1. ¿Diferencia entre clase y objeto?
 La clase es el molde y el objeto es una copia concreta hecha con ese molde. Persona es la clase: define que toda persona tiene nombre, DNI y teléfono. new Persona("Fran Foglia", "30123456", "2257123456") es un objeto. En el programa hay muchos objetos de Persona y de Turno.
